@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env
+*.env
+
+# Docker
+wordpress-docker/.env
+save.env
+
+# System files
+.DS_Store

@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  wordpress-db:
+    image: mysql:8.0
+    container_name: wordpress-db
+    restart: always
+    env_file: .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app_network
+
+  wordpress:
+    image: wordpress:6.6-php8.2-apache
+    container_name: wordpress
+    restart: always
+    depends_on:
+      - wordpress-db
+    env_file: .env
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
+      WORDPRESS_DB_USER: ${MYSQL_USER}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - wordpress_data:/var/www/html
+    ports:
+      - "8081:80"
+    networks:
+      - app_network
+
+volumes:
+  mysql_data:
+  wordpress_data:
+
+networks:
+  app_network:
+    driver: bridge

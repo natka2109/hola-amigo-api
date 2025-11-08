@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: web
+    ports:                  # <-- Add this block
+      - "8080:80"           # maps host port 8080 to container port 80
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - mynet
+
+networks:
+  mynet:
+    external: true

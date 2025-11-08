@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+
+  alpine:
+    image: alpine:latest
+    container_name: alpine
+    command: ["sh", "-c", "ping web"]
+    restart: unless-stopped
+    networks:
+      - mynet
+
+      
+networks:
+  mynet:
+    external: true
